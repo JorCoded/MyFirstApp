@@ -1,20 +1,30 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View, ScrollView} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from "react-native-safe-area-context";
+import Header from "./components/Header";
+import Footer from './components/Footer';
+import Body from './components/Body';
 
 export default function App() {
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    
+    <SafeAreaProvider style={styles.container}>
+    
+      
+      <Header/>
+      <Body/>
+      <Footer/>
+      {/* <StatusBar style="auto" /> */}
+    
+   
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#420274',
   },
 });
